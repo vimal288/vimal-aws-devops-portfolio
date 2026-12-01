@@ -564,8 +564,87 @@
 
 
     <!-- JAVASCRIPT -->
+<!-- AI PORTFOLIO ASSISTANT -->
+<div id="ai-assistant">
 
-    <script src="script.js"></script>
+    <button id="ai-toggle" aria-label="Open AI assistant">
+        <span>✦</span>
+    </button>
 
+    <div id="ai-chat-window" class="ai-chat-hidden">
+
+        <div class="ai-chat-header">
+            <div>
+                <h3>Vimal AI Assistant</h3>
+                <p><span class="ai-status-dot"></span> Online · Powered by Ollama</p>
+            </div>
+
+            <button id="ai-close" aria-label="Close chat">×</button>
+        </div>
+
+<!-- JARVIS HOLOGRAPHIC ORB -->
+<div class="jarvis-orb-container" id="jarvis-orb">
+    <div class="jarvis-orb">
+        <div class="orb-ring orb-ring-one"></div>
+        <div class="orb-ring orb-ring-two"></div>
+        <div class="orb-ring orb-ring-three"></div>
+
+        <div class="orb-core">
+            <div class="orb-core-inner"></div>
+        </div>
+
+        <span class="orb-particle particle-one"></span>
+        <span class="orb-particle particle-two"></span>
+        <span class="orb-particle particle-three"></span>
+        <span class="orb-particle particle-four"></span>
+        <span class="orb-particle particle-five"></span>
+        <span class="orb-particle particle-six"></span>
+    </div>
+
+    <p class="jarvis-status" id="jarvis-status">
+        J.A.R.V.I.S. ONLINE
+    </p>
+</div>
+
+        <div id="ai-chat-messages">
+            <div class="ai-message ai-bot-message">
+                Hi! I'm Vimal's AI assistant. Ask me about his AWS skills,
+                DevOps projects, and technical experience.
+            </div>
+        </div>
+
+        
+<div class="ai-chat-controls">
+
+    <input
+        type="text"
+        id="ai-input"
+        placeholder="Ask me something..."
+        autocomplete="off"
+    >
+
+    <button id="ai-mic" aria-label="Voice input" title="Speak">
+        🎤
+    </button>
+
+    <button
+        id="ai-voice-toggle"
+        aria-label="Turn voice off"
+        title="Voice on"
+    >
+        🔊
+    </button>
+
+    <button id="ai-send" aria-label="Send message" title="Send">
+        ➤
+    </button>
+
+</div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>

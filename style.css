@@ -1065,3 +1065,682 @@ body {
     box-shadow: 0 0 18px rgba(0, 229, 255, 0.5);
     transform: translateY(-3px);
 }
+
+/* ===================================
+   AI PORTFOLIO ASSISTANT
+=================================== */
+
+#ai-assistant {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9999;
+    font-family: inherit;
+}
+
+/* Floating AI button */
+
+#ai-toggle {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: 2px solid #00e5ff;
+    background: rgba(0, 229, 255, 0.12);
+    color: #00e5ff;
+    font-size: 32px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+#ai-toggle:hover {
+    transform: scale(1.1);
+    background: #00e5ff;
+    color: #050816;
+    box-shadow: 0 0 35px #00e5ff;
+}
+
+/* Chat window */
+
+#ai-chat-window {
+    position: absolute;
+    bottom: 85px;
+    right: 0;
+    width: 350px;
+    height: 460px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(5, 8, 22, 0.97);
+    border: 1px solid rgba(0, 229, 255, 0.5);
+    border-radius: 16px;
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.2);
+    overflow: hidden;
+    backdrop-filter: blur(15px);
+}
+
+    
+.ai-chat-hidden {
+    display: none !important;
+}
+
+#ai-chat-window {
+    animation: aiChatOpen 0.4s ease-out;
+}
+
+@keyframes aiChatOpen {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+}
+
+/* Header */
+
+.ai-chat-header {
+    padding: 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+}
+
+.ai-chat-header h3 {
+    color: #00e5ff;
+    font-size: 16px;
+    margin: 0 0 6px;
+}
+
+.ai-chat-header p {
+    color: #a0b4c8;
+    font-size: 11px;
+    margin: 0;
+}
+
+.ai-status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00ff88;
+    margin-right: 5px;
+}
+
+#ai-close {
+    background: transparent;
+    border: none;
+    color: #00e5ff;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* Messages */
+
+#ai-chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ai-message {
+    max-width: 85%;
+    padding: 11px 13px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.ai-bot-message {
+    align-self: flex-start;
+    background: rgba(0, 229, 255, 0.1);
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    color: #d9faff;
+}
+
+.ai-user-message {
+    align-self: flex-end;
+    background: #00bcd4;
+    color: #050816;
+}
+
+/* Input controls */
+
+.ai-chat-controls {
+    display: flex;
+    gap: 7px;
+    padding: 12px;
+    border-top: 1px solid rgba(0, 229, 255, 0.2);
+}
+
+#ai-input {
+    flex: 1;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 8px;
+    padding: 11px;
+    color: white;
+    outline: none;
+    font-size: 12px;
+}
+
+#ai-input:focus {
+    border-color: #00e5ff;
+}
+
+#ai-send,
+#ai-mic {
+    width: 38px;
+    border: none;
+    border-radius: 8px;
+    background: #00cce5;
+    color: #050816;
+    cursor: pointer;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+#ai-send:hover,
+#ai-mic:hover {
+    background: #00e5ff;
+    box-shadow: 0 0 12px #00e5ff;
+}
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+    #ai-assistant {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    #ai-chat-window {
+        width: min(350px, calc(100vw - 30px));
+        height: min(460px, 70vh);
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================================
+   AI BUTTON FLOATING ANIMATION
+=================================== */
+
+@keyframes aiFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes aiGlow {
+    0%, 100% {
+        box-shadow:
+            0 0 15px rgba(0, 229, 255, 0.35),
+            0 0 30px rgba(0, 229, 255, 0.12);
+    }
+    50% {
+        box-shadow:
+            0 0 25px rgba(0, 229, 255, 0.8),
+            0 0 45px rgba(0, 229, 255, 0.3);
+    }
+}
+
+#ai-toggle {
+    animation: aiFloat 3s ease-in-out infinite,
+               aiGlow 2.5s ease-in-out infinite;
+}
+
+#ai-toggle:hover {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #ai-toggle {
+        animation: none;
+    }
+}
+
+/* AI CHAT CLOSE BUTTON POSITION */
+
+.ai-chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ai-chat-header > div {
+    flex: 1;
+}
+
+#ai-close {
+    order: 2;
+    flex-shrink: 0;
+    margin-left: 12px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+/* ===================================
+   AI THINKING DOTS ANIMATION
+=================================== */
+
+.ai-typing {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 65px;
+    min-height: 20px;
+}
+
+.ai-typing span {
+    width: 7px;
+    height: 7px;
+    background: #00e5ff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00e5ff;
+    animation: aiDotBounce 0.8s infinite ease-in-out;
+}
+
+.ai-typing span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.ai-typing span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes aiDotBounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+    30% {
+        transform: translateY(-7px);
+        opacity: 1;
+    }
+}
+
+/* ==========================================
+   HERO RESTORATION - PARTICLE CANVAS FIX
+========================================== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero .particle-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    opacity: 1;
+    visibility: visible;
+}
+
+.hero-visual {
+    position: relative;
+    z-index: 2;
+}
+
+/* =================================
+   AI THINKING ANIMATION
+================================= */
+
+.ai-thinking {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    min-width: 55px;
+}
+
+.ai-thinking span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #00e5ff;
+    box-shadow: 0 0 10px #00e5ff;
+    animation: aiDotBounce 1.2s infinite ease-in-out;
+}
+
+.ai-thinking span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.ai-thinking span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes aiDotBounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+
+    30% {
+        transform: translateY(-7px);
+        opacity: 1;
+    }
+}
+
+/* ==========================================
+   JARVIS AI VOICE ANIMATION
+========================================== */
+
+#ai-toggle {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* AI speaking glow */
+
+body.ai-speaking #ai-toggle {
+    box-shadow:
+        0 0 15px #00e5ff,
+        0 0 35px rgba(0, 229, 255, 0.7);
+    animation: jarvisSpeaking 1.2s infinite alternate;
+}
+
+/* AI listening glow */
+
+body.ai-listening #ai-toggle {
+    box-shadow:
+        0 0 15px #00ff99,
+        0 0 35px rgba(0, 255, 153, 0.7);
+    animation: jarvisListening 0.8s infinite alternate;
+}
+
+@keyframes jarvisSpeaking {
+    from {
+        box-shadow: 0 0 10px #00e5ff;
+    }
+    to {
+        box-shadow: 0 0 35px #00e5ff,
+                    0 0 55px rgba(0, 229, 255, 0.7);
+    }
+}
+
+@keyframes jarvisListening {
+    from {
+        box-shadow: 0 0 10px #00ff99;
+    }
+    to {
+        box-shadow: 0 0 35px #00ff99,
+                    0 0 55px rgba(0, 255, 153, 0.7);
+    }
+}
+
+/* ==========================================
+   JARVIS HOLOGRAPHIC ORB
+========================================== */
+
+.jarvis-orb-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 10px 12px;
+    overflow: hidden;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 180, 255, 0.10),
+        transparent 70%
+    );
+}
+
+.jarvis-orb {
+    width: 125px;
+    height: 125px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+/* Central energy core */
+
+.orb-core {
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ffffff,
+        #48eaff 22%,
+        #0874bb 55%,
+        #02172e 85%
+    );
+    box-shadow:
+        0 0 12px #00e5ff,
+        0 0 28px rgba(0, 229, 255, 0.8),
+        0 0 55px rgba(0, 140, 255, 0.5);
+    animation: orbCorePulse 2s ease-in-out infinite;
+    z-index: 3;
+}
+
+.orb-core-inner {
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: inset 0 0 12px #00e5ff;
+}
+
+/* Rotating holographic rings */
+
+.orb-ring {
+    position: absolute;
+    border: 1px solid rgba(0, 229, 255, 0.8);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+}
+
+.orb-ring-one {
+    width: 82px;
+    height: 82px;
+    border-left-color: transparent;
+    border-right-color: #00e5ff;
+    animation: orbRotate 4s linear infinite;
+}
+
+.orb-ring-two {
+    width: 105px;
+    height: 70px;
+    border-top-color: transparent;
+    border-bottom-color: #00e5ff;
+    animation: orbRotateReverse 5s linear infinite;
+}
+
+.orb-ring-three {
+    width: 120px;
+    height: 42px;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    animation: orbRotate 3s linear infinite;
+}
+
+/* Floating energy particles */
+
+.orb-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #8af5ff;
+    box-shadow: 0 0 10px #00e5ff;
+}
+
+.particle-one {
+    top: 8px;
+    left: 55px;
+    animation: particleFloat 2s infinite ease-in-out;
+}
+
+.particle-two {
+    top: 35px;
+    right: 3px;
+    animation: particleFloat 2.5s infinite ease-in-out;
+}
+
+.particle-three {
+    bottom: 12px;
+    right: 27px;
+    animation: particleFloat 1.8s infinite ease-in-out;
+}
+
+.particle-four {
+    bottom: 25px;
+    left: 5px;
+    animation: particleFloat 2.2s infinite ease-in-out;
+}
+
+.particle-five {
+    top: 30px;
+    left: 12px;
+    animation: particleFloat 2.7s infinite ease-in-out;
+}
+
+.particle-six {
+    bottom: 5px;
+    left: 60px;
+    animation: particleFloat 2s infinite ease-in-out;
+}
+
+/* Orb animations */
+
+@keyframes orbRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes orbRotateReverse {
+    from {
+        transform: rotate(360deg);
+    }
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes orbCorePulse {
+    0%, 100% {
+        transform: scale(0.92);
+        filter: brightness(0.9);
+    }
+    50% {
+        transform: scale(1.08);
+        filter: brightness(1.35);
+    }
+}
+
+@keyframes particleFloat {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.45;
+    }
+    50% {
+        transform: translateY(-9px);
+        opacity: 1;
+    }
+}
+
+/* Listening state: green hologram */
+
+body.ai-listening .orb-core {
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ffffff,
+        #8affc7 22%,
+        #00a86b 55%,
+        #002b20 85%
+    );
+    box-shadow:
+        0 0 15px #00ff99,
+        0 0 35px rgba(0, 255, 153, 0.8);
+}
+
+body.ai-listening .orb-ring {
+    border-color: rgba(0, 255, 153, 0.9);
+    box-shadow: 0 0 12px rgba(0, 255, 153, 0.5);
+}
+
+body.ai-listening .orb-particle {
+    background: #8affc7;
+    box-shadow: 0 0 10px #00ff99;
+}
+
+/* Speaking state: brighter cyan hologram */
+
+body.ai-speaking .orb-core {
+    animation: orbSpeaking 0.45s ease-in-out infinite alternate;
+}
+
+body.ai-speaking .orb-ring {
+    box-shadow:
+        0 0 15px #00e5ff,
+        0 0 25px rgba(0, 229, 255, 0.7);
+}
+
+@keyframes orbSpeaking {
+    from {
+        transform: scale(0.9);
+    }
+    to {
+        transform: scale(1.18);
+    }
+}
+
+/* Status label */
+
+.jarvis-status {
+    margin: 8px 0 0;
+    color: #00e5ff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-shadow: 0 0 8px #00e5ff;
+}
+
+body.ai-listening .jarvis-status {
+    color: #00ff99;
+    text-shadow: 0 0 8px #00ff99;
+}
+
+body.ai-speaking .jarvis-status {
+    animation: statusPulse 0.8s infinite alternate;
+}
+
+@keyframes statusPulse {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+}
+

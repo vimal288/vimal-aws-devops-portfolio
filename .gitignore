@@ -1,1 +1,11 @@
 .DS_Store
+
+# Local AI backend
+ai-backend/
+
+# Backup files and folders
+backup-before-ai/
+ai-backup.py
+index-backup.html
+script-backup.js
+style-before-fix.css
