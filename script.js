@@ -156,7 +156,7 @@ sessionStorage.setItem("vimalAI_session", AI_SESSION_ID);
 async function sendMessageToAI(message) {
     try {
         const response = await fetch(
-            "http://127.0.0.1:5000/chat",
+            "http://127.0.0.1:5001/chat",
             {
                 method: "POST",
                 headers: {
@@ -180,7 +180,7 @@ async function sendMessageToAI(message) {
     } catch (error) {
         console.error("AI connection error:", error);
 
-        return "I cannot connect to my AI brain right now. Please check that Flask and Ollama are running.";
+        return "J.A.R.V.I.S. is currently offline. My AI backend is running locally and is not yet connected to this published website. Please explore my portfolio!";
     }
 }
 
